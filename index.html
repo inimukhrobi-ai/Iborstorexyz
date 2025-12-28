@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibor Store - Premium Apps Termurah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6C63FF; /* Ungu Premium */
+            --accent: #00E5FF; /* Biru Neon */
+            --bg-dark: #121212;
+            --bg-card: #1E1E1E;
+            --text-light: #EEEEEE;
+            --text-gray: #AAAAAA;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+
+        /* Navbar */
+        nav {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--text-light); }
+        .wa-btn-nav {
+            background: #25D366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(108, 99, 255, 0.1) 0%, var(--bg-dark) 100%);
+        }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { color: var(--text-gray); margin-bottom: 20px; }
+        .badge { background: var(--primary); color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+            position: relative;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #333;
+            background: var(--bg-card);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+        .search-container input:focus { border-color: var(--primary); }
+
+        /* Grid Produk */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .category-title { margin: 30px 0 15px 0; border-left: 4px solid var(--accent); padding-left: 10px; font-size: 1.4rem; }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.2);
+            border-color: var(--primary);
+        }
+        .app-name { font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        .price-list { list-style: none; margin-bottom: 20px; }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 4px;
+        }
+        .price-val { color: var(--accent); font-weight: 600; }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-order:hover { background: #5a52d5; }
+
+        /* Payment & Footer */
+        .payment-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        .payment-icons { font-size: 1.1rem; color: var(--text-gray); margin-top: 10px; }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Ibor<span>Store</span></a>
+        <a href="https://wa.me/6282260117239" class="wa-btn-nav"><i class="fab fa-whatsapp"></i> Hubungi Admin</a>
+    </nav>
+
+    <header>
+        <span class="badge">Terbentuk 28 Desember 2025</span>
+        <br><br>
+        <h1>Upgrade Akun Premium,<br>Harga Pelajar!</h1>
+        <p>Solusi hiburan murah, aman, dan bergaransi. <br>Order sat-set, langsung aktif.</p>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" onkeyup="searchFunction()" placeholder="Cari aplikasi... (Contoh: Netflix, Spotify)">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <p class="disclaimer text-center" style="text-align: center; margin-bottom: 20px;">
+            *Pricelist dan Stok dapat berubah sewaktu-waktu, harap hubungi Admin untuk update terbaru.
+        </p>
+
+        <div class="product-grid" id="productGrid">
+            </div>
+
+        <div class="payment-section">
+            <h3><i class="fas fa-wallet"></i> Metode Pembayaran</h3>
+            <p>Sistem pembayaran mudah & otomatis terintegrasi (Manual Transfer/E-Wallet)</p>
+            <div class="payment-icons">
+                Seabank • Gopay • Dana • ShopeePay • Qris
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Ibor Store. All Rights Reserved.</p>
+        <p>Bandung, Jawa Barat</p>
+    </footer>
+
+    <script>
+        // Data Produk
+        const products = [
+            {
+                name: "Netflix",
+                icon: "🔴",
+                items: [
+                    { type: "Sharing (1P1U)", price: "Rp30.000" },
+                    { type: "Sharing (1P2U)", price: "Rp20.000" },
+                    { type: "Sharing (1P1U) 2 Dev", price: "Rp37.000" },
+                    { type: "Private", price: "Rp137.000" }
+                ]
+            },
+            {
+                name: "YouTube Premium",
+                icon: "🔴",
+                items: [
+                    { type: "Family 1 Bulan", price: "Rp14.000" },
+                    { type: "Individu 1 Bulan", price: "Rp9.000" },
+                    { type: "Invite 7 Hari", price: "Rp10.000" },
+                    { type: "Invite 14 Hari", price: "Rp1.500" },
+                    { type: "Invite 1 Bulan", price: "Rp4.000" }
+                ]
+            },
+            {
+                name: "ChatGPT",
+                icon: "🤖",
+                items: [
+                    { type: "Private Go 1 Tahun", price: "Rp22.000" },
+                    { type: "Private Plus 1 Bulan", price: "Rp22.000" },
+                    { type: "Private Business 1 Bulan", price: "Rp32.000" },
+                    { type: "Invite Business 1 Bulan", price: "Rp12.000" }
+                ]
+            },
+            {
+                name: "Vidio",
+                icon: "📺",
+                items: [
+                    { type: "Private All Dev 1 Bulan", price: "Rp42.000" },
+                    { type: "Private Mobile 1 Bulan", price: "Rp32.000" },
+                    { type: "Private 1 Tahun", price: "Rp12.000" },
+                    { type: "Sharing Mobile 1 Bulan", price: "Rp22.000" }
+                ]
+            },
+            {
+                name: "Viu",
+                icon: "📽️",
+                items: [
+                    { type: "Sharing Lifetime", price: "Rp4.000" },
+                    { type: "Private Lifetime", price: "Rp5.000" }
+                ]
+            },
+            {
+                name: "Bstation",
+                icon: "📺",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp12.000" },
+                    { type: "Private 1 Bulan", price: "Rp37.000" }
+                ]
+            },
+            {
+                name: "CapCut Pro",
+                icon: "✂️",
+                items: [
+                    { type: "Private 7 Hari", price: "Rp7.000" },
+                    { type: "Private 1 Bulan (Gar 7D)", price: "Rp12.000" },
+                    { type: "Private 1 Bulan (Fullgar)", price: "Rp15.000" }
+                ]
+            },
+            {
+                name: "Loklok",
+                icon: "🎬",
+                items: [
+                    { type: "Sharing All 1 Bulan", price: "Rp25.000" },
+                    { type: "Sharing No TV 1 Bulan", price: "Rp22.000" },
+                    { type: "Private 1 Bulan", price: "Rp34.000" }
+                ]
+            },
+            {
+                name: "Canva Pro",
+                icon: "🎨",
+                items: [
+                    { type: "Invite 1 Bulan", price: "Rp1.500" },
+                    { type: "Owner 1 Bulan", price: "Rp6.000" }
+                ]
+            },
+            {
+                name: "iQIYI",
+                icon: "🎞️",
+                items: [
+                    { type: "Sharing Premium 1 Bulan", price: "Rp12.000" },
+                    { type: "Sharing Standard 1 Bulan", price: "Rp11.000" }
+                ]
+            },
+            {
+                name: "Prime Video",
+                icon: "🎥",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp11.000" },
+                    { type: "Private 1 Bulan", price: "Rp17.000" }
+                ]
+            },
+            {
+                name: "WeTV",
+                icon: "📺",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp17.000" },
+                    { type: "Private 1 Bulan", price: "Rp28.000" }
+                ]
+            },
+            {
+                name: "HBO Max",
+                icon: "🎬",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp22.000" }
+                ]
+            },
+            {
+                name: "Zoom Pro",
+                icon: "💻",
+                items: [
+                    { type: "Private 7 Hari", price: "Rp9.000" },
+                    { type: "Private 14 Hari", price: "Rp14.000" }
+                ]
+            },
+            {
+                name: "Meitu",
+                icon: "🖌️",
+                items: [
+                    { type: "Private 7 Hari", price: "Rp9.000" },
+                    { type: "Private 1 Bulan", price: "Rp22.000" }
+                ]
+            },
+            {
+                name: "MovieBox",
+                icon: "🎥",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp12.000" }
+                ]
+            },
+            {
+                name: "Spotify",
+                icon: "🎵",
+                items: [
+                    { type: "Indplan 1 Bulan", price: "Rp12.000" }
+                ]
+            },
+            {
+                name: "DramaBox",
+                icon: "🎭",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp14.000" }
+                ]
+            },
+            {
+                name: "Disney+ Hotstar",
+                icon: "🏰",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp24.000" }
+                ]
+            },
+            {
+                name: "ReelShort",
+                icon: "🎬",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp21.000" }
+                ]
+            },
+            {
+                name: "Vision+",
+                icon: "📡",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp12.000" }
+                ]
+            },
+            {
+                name: "ShortMax",
+                icon: "🎞️",
+                items: [
+                    { type: "Sharing 1 Bulan", price: "Rp12.000" }
+                ]
+            },
+            {
+                name: "GetContact",
+                icon: "📞",
+                items: [
+                    { type: "Premium 1 Bulan", price: "Rp12.000" }
+                ]
+            }
+        ];
+
+        // Render Produk ke HTML
+        const productContainer = document.getElementById('productGrid');
+
+        function renderProducts(filter = "") {
+            productContainer.innerHTML = "";
+            products.forEach(product => {
+                if (product.name.toLowerCase().includes(filter.toLowerCase())) {
+                    let listHtml = "";
+                    product.items.forEach(item => {
+                        listHtml += `
+                            <li class="price-item">
+                                <span>${item.type}</span>
+                                <span class="price-val">${item.price}</span>
+                            </li>
+                        `;
+                    });
+
+                    // Pesan WA Pre-filled
+                    const waMessage = `Halo Admin Ibor Store, saya mau pesan ${product.name}. Masih ada stok?`;
+                    const waLink = `https://wa.me/6282260117239?text=${encodeURIComponent(waMessage)}`;
+
+                    const cardHtml = `
+                        <div class="product-card">
+                            <div class="app-name">${product.icon} ${product.name}</div>
+                            <ul class="price-list">
+                                ${listHtml}
+                            </ul>
+                            <a href="${waLink}" target="_blank" class="btn-order">
+                                <i class="fab fa-whatsapp"></i> Beli sekarang
+                            </a>
+                        </div>
+                    `;
+                    productContainer.innerHTML += cardHtml;
+                }
+            });
+        }
+
+        // Fungsi Search
+        function searchFunction() {
+            const input = document.getElementById('searchInput');
+            renderProducts(input.value);
+        }
+
+        // Init Load
+        renderProducts();
+
+    </script>
+</body>
+</html>
